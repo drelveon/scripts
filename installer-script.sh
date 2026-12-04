@@ -37,11 +37,9 @@ echo "KEYMAP=us" >> /etc/vconsole.conf
 echo "127.0.1.1        computer-btw.localdomain    computer-btw" >> /etc/hosts
 sed -i '/^#\?\[multilib\]/,/^#\?Include/ s/^#//' /etc/pacman.conf
 pacman -Syu --noconfirm
-echo "Set root password ~"
-passwd
+echo "root:1234" | chpasswd
 useradd -m -G wheel,audio,video -s /bin/bash dipangshu
-echo "Set user password ~"
-passwd dipangshu
+echo "dipangshu:1234" | chpasswd
 sed -i 's/^# %wheel ALL=(ALL:ALL) ALL/%wheel ALL=(ALL:ALL) ALL/' /etc/sudoers
 pacman -S grub efibootmgr btrfs-progs --noconfirm
 grub-install --target=x86_64-efi --efi-directory=/boot/efi/ --bootloader-id=GRUB
